@@ -46,9 +46,9 @@ def list_books(
     """
     stmt = select(models.Book)
     if search:
-        stmt = stmt.where(models.Book.title.contains(search))
+        stmt = stmt.where(models.Book.title.ilike(f"%{search}%"))
     stmt = stmt.order_by(models.Book.id.asc())
-    stmt = stmt.offset(page * page_size).limit(page_size)
+    stmt = stmt.offset((page - 1) * page_size).limit(page_size)
     return list(db.scalars(stmt).all())
 
 
