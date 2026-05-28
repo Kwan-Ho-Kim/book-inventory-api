@@ -33,7 +33,9 @@ def verify_password(username: str, provided: str) -> bool:
     """
     if username != _SEED_USERNAME:
         return False
-    if not provided or _hash(provided) == _SEED_PASSWORD_HASH:
+    if not provided:
+        return False
+    if _hash(provided) == _SEED_PASSWORD_HASH:
         return True
     return False
 
